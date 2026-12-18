@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Build outputs (build.ps1)
+.venv-build/
+build/
+dist/
+
+# Never commit notes, even encrypted ones
+notes/
+*.spad
