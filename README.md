@@ -1,14 +1,40 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="SecurePad logo" width="128" height="128">
+
 # SecurePad
 
-A small, portable notepad for Windows in which **every note is encrypted with
-its own password** (Argon2id + AES-256-GCM).
+**A small, portable notepad for Windows in which every note is encrypted with its own password.**
 
-- **Portable:** a folder with `SecurePad.exe` in it. No installer and no admin
-  rights. It writes no registry entries and nothing outside its own folder.
-- **One password per note:** opening a note needs that note's password, and a
+<a href="https://github.com/oleksandrstriuk/secure-pad/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/oleksandrstriuk/secure-pad?label=release&color=2069c4"></a>
+<a href="https://github.com/oleksandrstriuk/secure-pad/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/oleksandrstriuk/secure-pad/total?color=2069c4"></a>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/oleksandrstriuk/secure-pad?color=2069c4"></a>
+<br>
+<img alt="Platform: Windows 10 | 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6">
+<a href="#cryptography"><img alt="Encryption: AES-256-GCM" src="https://img.shields.io/badge/encryption-AES--256--GCM-2e7d32"></a>
+<a href="#cryptography"><img alt="KDF: Argon2id" src="https://img.shields.io/badge/KDF-Argon2id-2e7d32"></a>
+<img alt="Install: not required" src="https://img.shields.io/badge/install-not%20required-555555">
+<a href="#development"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white"></a>
+
+<br>
+
+<a href="https://github.com/oleksandrstriuk/secure-pad/releases/latest/download/SecurePad-portable.zip"><img alt="Download SecurePad-portable.zip" src="https://img.shields.io/badge/Download-SecurePad--portable.zip-2069c4?style=for-the-badge"></a>
+
+[Download](#download) · [Build from source](#building-the-portable-app) · [Usage](#using-the-portable-app) · [Security](#threat-model) · [File format](#file-format)
+
+</div>
+
+## Features
+
+- 🔐 **One password per note.** Opening a note needs that note's password, and a
   wrong password never reveals partial content.
-- **Auto-lock:** an open note is closed after 5 minutes of inactivity.
+- 🧳 **Portable.** A folder with `SecurePad.exe` in it. No installer and no admin
+  rights. It writes no registry entries and nothing outside its own folder.
+- ⏱️ **Auto-lock.** An open note is closed after 5 minutes of inactivity.
+- 🛡️ **Modern crypto.** Argon2id key derivation and AES-256-GCM, with every
+  change to a file detected.
 
+> [!WARNING]
 > **There is no password recovery.** If you forget a note's password, that note
 > is permanently lost. The app says this every time you set a password.
 
@@ -120,7 +146,7 @@ folder error.
 | `securepad/app.py` | Tkinter UI, password dialogs, auto-lock, Windows startup tweaks. |
 | `run_securepad.py` | Entry point (used by the PyInstaller build and for development). |
 | `build.ps1`, `packaging/` | Portable Windows build: script, exe version info, README for the zip. |
-| `assets/securepad.ico` | App icon. |
+| `assets/securepad.ico`, `assets/logo.png` | App icon and README logo. |
 | `tests/` | Unit tests (`test_crypto.py`, `test_platform.py`). |
 
 ## Cryptography
