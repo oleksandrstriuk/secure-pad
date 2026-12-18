@@ -12,6 +12,18 @@ its own password** (Argon2id + AES-256-GCM).
 > **There is no password recovery.** If you forget a note's password, that note
 > is permanently lost. The app says this every time you set a password.
 
+## Download
+
+Get **[SecurePad-portable.zip](https://github.com/oleksandrstriuk/secure-pad/releases/latest/download/SecurePad-portable.zip)**
+from the [latest release](https://github.com/oleksandrstriuk/secure-pad/releases/latest)
+(Windows 10/11, 64-bit). Unzip it anywhere and run `SecurePad\SecurePad.exe`.
+Each release lists the zip's SHA-256 checksum; you can check your copy with
+`Get-FileHash SecurePad-portable.zip` in PowerShell.
+
+The exe isn't code-signed, so Windows will likely show *"Windows protected your
+PC"* the first time: click **More info → Run anyway**. If you'd rather not trust
+a prebuilt binary, build it yourself from source as described below.
+
 ## Building the portable app
 
 You need Windows 10 or 11 and [Python 3.9+](https://www.python.org/downloads/)

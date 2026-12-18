@@ -89,17 +89,34 @@ if (Test-Path -LiteralPath $notes) { Remove-Item -LiteralPath $notes -Recurse -F
 Write-Host '==> Creating portable zip'
 # Antivirus or the search indexer often scan freshly built files and hold
 # them open for a few seconds, which makes zipping fail. Retry for a while.
-# (Compress-Archive gives up on the first locked file, so use .NET directly.)
+# Compress-Archive gives up on the first locked file, and the .NET Framework
+# ZipFile.CreateFromDirectory used by Windows PowerShell 5.1 writes entry names
+# with backslashes, which non-Windows tools mis-extract. So build the archive
+# entry by entry, with "/" separators as the zip format requires.
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+$distFull = (Get-Item -LiteralPath $dist).FullName.TrimEnd('\', '/')
 $maxAttempts = 10
 for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
     try {
         if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
-        [System.IO.Compression.ZipFile]::CreateFromDirectory(
-            $appDir, $zip, [System.IO.Compression.CompressionLevel]::Optimal, $true)
+        $stream = [System.IO.File]::Open($zip, [System.IO.FileMode]::CreateNew)
+        $archive = New-Object System.IO.Compression.ZipArchive($stream, [System.IO.Compression.ZipArchiveMode]::Create)
+        try {
+            foreach ($file in Get-ChildItem -LiteralPath $appDir -Recurse -File) {
+                # e.g. "SecurePad/_internal/base_library.zip"
+                $entryName = $file.FullName.Substring($distFull.Length + 1).Replace('\', '/')
+                [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                    $archive, $file.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal)
+            }
+        } finally {
+            $archive.Dispose()
+            $stream.Dispose()
+        }
         break
     } catch {
         if ($attempt -eq $maxAttempts) {
+            if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }  # don't leave a partial zip
             Write-Host ''
             Write-Host "The app was built in $appDir and works without the zip." -ForegroundColor Yellow
             $cause = $_.Exception
