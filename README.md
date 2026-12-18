@@ -26,12 +26,12 @@
 
 ## Features
 
-- 🔐 **One password per note.** Opening a note needs that note's password, and a
+- **One password per note.** Opening a note needs that note's password, and a
   wrong password never reveals partial content.
-- 🧳 **Portable.** A folder with `SecurePad.exe` in it. No installer and no admin
+- **Portable.** A folder with `SecurePad.exe` in it. No installer and no admin
   rights. It writes no registry entries and nothing outside its own folder.
-- ⏱️ **Auto-lock.** An open note is closed after 5 minutes of inactivity.
-- 🛡️ **Modern crypto.** Argon2id key derivation and AES-256-GCM, with every
+- **Auto-lock.** An open note is closed after 5 minutes of inactivity.
+- **Encrypted.** Argon2id key derivation and AES-256-GCM, with every
   change to a file detected.
 
 > [!WARNING]
